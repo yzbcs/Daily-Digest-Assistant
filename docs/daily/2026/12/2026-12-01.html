@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月01日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月01日 · 星期二</div>
+    <div class="pills">
+      
+      <div class="pill">📄 Semantic Scholar <b>10</b> 篇</div>
+      
+      
+      <div class="pill">关键词：Jev · LLM Agent · Self-Evolving Agent · Coding agent · RSI</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">arXiv 未获取候选（HTTP 403），本次使用 Semantic Scholar 备用来源。按发布日期 2026-11-27 至 2026-11-30 检索（含首尾日），不等同于 arXiv 公告批次；不应用 arXiv 分类过滤，仅保留有摘要的论文。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 Semantic Scholar 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.37168" target="_blank">What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement</a>
+                </div>
+                <div class="card-byline">Zhao-Xu Liu, Yu-Yuan Feng, Si-Han Huang, Hao Niu, Chao Yang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  系统梳理递归自我改进（RSI）的改进来源与驱动因素，提出可靠性路线图
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.37168" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.37168" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文面向可靠递归自我改进（RSI）提出研究路线图：LLM智能体的改进已从时序性输出优化，扩展到模型与框架的持久更新，再到环境和学习条件的持续适应。核心创新是以&#39;什么在改进、谁来驱动&#39;的视角分解RSI机制，辨析改进主体、对象与持久性维度。论文为构建可靠的RSI体系给出系统性框架与研究议程，是RSI方向的重要立场性综述。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.37495" target="_blank">CytoCoScientist: Within-Task Recursive Self-Improvement for Autonomous Biological Research</a>
+                </div>
+                <div class="card-byline">Jun Huo, Jun-Jie Pang, Kai Liao, Ruo-Fan Jin, Chuan Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  自主生物研究系统在固定模型参数下实现任务内递归自我改进（RSI）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.37495" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.37495" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文提出CytoCoScientist，一个面向长时程科学探索的自主生物研究系统，在固定模型参数下实现任务内递归自我改进（RSI）。核心创新是让检索到的文献与实验结果持续重塑假设生成与算法设计过程，无需更新参数即可自我改进。系统在生物信息学算法开发与开放式探究两类任务上完成多阶段自主研究，验证了RSI在真实科研场景中的可行性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Jev</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.37664" target="_blank">A Comparative Reproducibility Study of Jev and Leading Reranking Models</a>
+                </div>
+                <div class="card-byline">Sajad Ebrahimi, Alireza Mirrokni, Negar Arabzadeh, E. Bagheri</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  对Jev及主流重排序模型开展大规模可复现性对比研究
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.37664" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.37664" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文对Jev与领先重排序模型进行大规模可复现性研究。背景是LLM零样本重排序虽效果领先，但自回归文本生成使其在生产搜索环境中速度慢、成本高；非生成式决策模型在不生成文本的情况下返回固定答案空间上的校准概率，是有前景的替代方案。核心贡献是系统复现并对比Jev类模型与生成式LLM在有效性、效率与成本上的权衡，为生产级检索系统选型提供实证依据。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Self-Evolving Agent</span>
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.36802" target="_blank">Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents</a>
+                </div>
+                <div class="card-byline">Xin Yi, Rui Qian, Xu-Tao Mao, Ying-Bo Zhou, Bo-Xue Yang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  为技能自进化智能体建立持久行为契约，防止技能编辑引发回归
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.36802" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.36802" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对自进化智能体重写可复用技能时可能静默破坏其他任务所依赖行为的问题，提出Self-Regression-Test（SRT）。核心创新是为每个技能维护版本化回归测试套件作为部分行为契约：合成器将历史轨迹转化为结果、追踪与否定谓词，精准识别处于风险中的具体行为。相比正则化、经验回放等聚合式保障，SRT能定位具体风险行为，为技能安全进化提供保障。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.36868" target="_blank">Gated Recursive Self-Improvement for Robot Policies: From Self-Practice to Program Adaptation</a>
+                </div>
+                <div class="card-byline">Ze-Yu Wang, Xian Wang, Yuxuan Li, Peng-Bin Feng, Yu-Hang Yao</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  门控递归自我改进使机器人策略在仿真反馈下持续自我进化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.36868" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.36868" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究机器人策略如何在不依赖昂贵新演示的情况下，利用仿真成功反馈进行多轮自我练习并持续改进。核心创新是提出门控递归自我改进（Gated RSI）机制：每轮保留的策略生成下一轮经验，训练程序决定经验利用方式，门控决定何时从策略自实践切换到程序自适应。实验表明单纯重复练习无法保证持续进步，程序自适应才是持续提升的关键。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.37528" target="_blank">Coding Agents Are Zero-Shot Coordinators</a>
+                </div>
+                <div class="card-byline">Shashank Reddy Chirra, Ryo Nakahashi, S. Whiteson, J. Foerster</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  发现编程智能体本身即零样本协调器，无需额外算法创新
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.37528" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.37528" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究零样本协调（ZSC）问题：独立开发的智能体需与包括人类在内的未知伙伴合作。现有方法依赖较强假设，在Overcooked V2与Yokai等基准上难以应用或表现不佳，学界普遍预期需进一步算法创新才能推进。核心发现是编程智能体本身即可充当零样本协调器，直接挑战上述预期，表明协调能力可从编程能力中涌现，为ZSC开辟新路径。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.37670" target="_blank">SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy</a>
+                </div>
+                <div class="card-byline">Kangcheng Luo, Wei-Jia Zhang, Jue Zhang, Yi-Ming Jia, Zhe Li</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  通过自适应错误分类实现LLM智能体技能的细粒度自进化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.37670" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.37670" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文提出SkillACE，研究LLM智能体如何在不更新参数的情况下从执行经验中积累可复用过程性知识。指出现有方法将经验整合为单一共享技能或按调用任务反馈修订技能库，但共享同一技能的任务往往因不同原因失败，粗粒度修订会相互干扰。核心创新是构建自适应错误分类学，按失败原因对技能进行细粒度拆分与进化，使技能库随错误类型差异化生长。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2611.37936" target="_blank">Bench the Weights: Can AI Agents Debug Neural Networks?</a>
+                </div>
+                <div class="card-byline">Robin Faro, Antonio Lopardo, Andrea Miele, Aurélien Lucchi, Ilija Bogunovic</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  构建基准测试编程智能体在权重空间直接调试神经网络的能力
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.37936" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2611.37936" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文提出Bench the Weights基准，测试AI智能体能否在权重空间调试神经网络。权重空间编程指直接读取并编辑网络权重而无需梯度训练，是编程智能体正在涌现的新能力。基准包含42个公开预训练网络问题，覆盖七个领域、最多2.3亿参数，均被注入需在权重空间定位并修复的缺陷。该工作系统评估了智能体对权重的理解与修复能力。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Self-Evolving Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://www.semanticscholar.org/paper/5c78c00cf44559427fe39a5926e041a77987fb07" target="_blank">ShaderAgent: Self-Evolving Agentic Procedural Material Generation</a>
+                </div>
+                <div class="card-byline">Ze Yuan, Chia-Hao Chen, Yu-Qing Zhang, Yan-Pei Cao, Ding Liang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  自进化智能体框架迭代生成与调优可编辑的程序化着色器材质
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://www.semanticscholar.org/paper/5c78c00cf44559427fe39a5926e041a77987fb07" target="_blank">Semantic Scholar</a>
+                  
+                  <a class="btn btn-pdf" href="https://doi.org/10.1145/3829340.3842164" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文提出ShaderAgent，将材质创作建模为提议、渲染、修订与调优的迭代智能体过程。针对现有学习方法只能生成固定通道栅格贴图、无法表达发光、次表面散射、透明与层叠反射等可编辑着色器级效果的限制，核心创新是让自进化智能体直接生成并迭代修订表达力更强的程序化着色器图。该方案兼顾目标外观与场景上下文的匹配需求。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Jev</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-29</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://www.semanticscholar.org/paper/fdbda973e2b515ebf10e27e9b716854cd86ba3b0" target="_blank">Jev Meets World Models: Towards Grounded Decision Making for Embodied Intelligence</a>
+                </div>
+                <div class="card-byline">Yu-Huan Lu, Li-Jian Zhuang, Wei Ke, Ya-Peng Wang, Jiang-Bin Zheng</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  将Jev与世界模型结合，为具身智能构建接地的决策能力
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://www.semanticscholar.org/paper/fdbda973e2b515ebf10e27e9b716854cd86ba3b0" target="_blank">Semantic Scholar</a>
+                  
+                  <a class="btn btn-pdf" href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/exsy.70500" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文关注具身智能中语义理解与物理预测的连接问题：世界模型预测动作后果，而任务执行还需理解指令、消解模糊指代并判断结果是否满足用户偏好。核心创新是引入TypeSafe的Jev，通过类型化接口将语义决策接入世界模型，使语言层面的判断与物理预测形成闭环。该工作为语义理解与物理预测一体化的接地具身决策提供了新框架。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://yzbcs.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
