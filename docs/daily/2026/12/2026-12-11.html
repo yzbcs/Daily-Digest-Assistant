@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月11日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月11日 · 星期五</div>
+    <div class="pills">
+      
+      <div class="pill">📄 arXiv <b>10</b> 篇</div>
+      
+      
+      <div class="pill">📕 小红书 <b>10</b> 条</div>
+      
+      <div class="pill">关键词：Jev · LLM Agent · Self-Evolving Agent · Coding agent · RSI</div>
+    </div>
+  </div>
+
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 arXiv 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.17333v1" target="_blank">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a>
+                </div>
+                <div class="card-byline">Jiacheng Zhu, Yuxiang Wei, Fred Zhang, Kilian Lieret, John Yang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出MFL基准，模拟前沿研发闭环，使RSI成为可测能力
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.17333v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.17333v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文提出Mini-Frontier-Lab（MFL）基准，模拟前沿模型的研发闭环，评估AI系统自主训练语言模型、构建后继系统的递归自我改进（RSI）能力。以往RSI基准多局限于小模型与有限GPU设置，MFL面向更贴近真实研发的完整循环，将RSI从理念转化为可测量、可比较的能力，为自动AI研究与自我改进系统提供系统化评测平台。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 88</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1b2718000000002501d176?xsec_token=ABLckIliRE3-89vKi1AF8V95OG7ujRBHQ00tET6uBCKGE=&amp;xsec_source=pc_search" target="_blank">RSI-Exam 正式发布1.0啦 🎉</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  RSI-Exam 1.0发布：130余位专家出80道真实科研题，评测19个最强AI的递归自改进能力
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1b2718000000002501d176?xsec_token=ABLckIliRE3-89vKi1AF8V95OG7ujRBHQ00tET6uBCKGE=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.16642v1" target="_blank">LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints</a>
+                </div>
+                <div class="card-byline">Meilin Suo, Jun Xie, Junliang Zhang, Huanxu Lin, Yangguang Sun</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  LoopROS：可在真实机器人上闭环执行的具身RSI框架
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.16642v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.16642v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>现有具身递归自我改进（RSI）框架大多停留在仿真，难以在未标定的真实机器人上形成闭环。论文提出LoopROS，基于逻辑与物理约束，让机器人通过真实物理交互逐步精化操控技能，实现可部署的具身RSI闭环。创新点在于将RSI从仿真环境落地到真实机器人执行，被视为迈向通用具身智能的重要一步。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Self-Evolving Agent</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 1</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1bf41300000000140202ae?xsec_token=ABLckIliRE3-89vKi1AF8V9xrslSRGYgmBUhkw9S7X99I=&amp;xsec_source=pc_search" target="_blank">Agent 开始自己进化了？</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  拆解Self-Evolving Agent实现路径：记录轨迹、反思提取经验、形成持续闭环迭代
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1bf41300000000140202ae?xsec_token=ABLckIliRE3-89vKi1AF8V9xrslSRGYgmBUhkw9S7X99I=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.16674v1" target="_blank">Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books</a>
+                </div>
+                <div class="card-byline">Yizhuo Li, Hongliang Sun, Bolin Zhang, Yao Zhu, Qingbin Liu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  审计RSI智能体：任务变强不等于更会自我改进
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.16674v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.16674v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文质疑RSI评估只追踪最终任务准确率，无法回答改进后的智能体是否更擅长自我改进。作者在相同起点控制条件下审计HyperAgents（DGM-H），暴露出不对称的双通道失败模式，并提出Error Books机制控制递归自我改进中的附带回归。核心贡献是把“自我改进能力本身”纳入评估与控制，防止任务增益以牺牲后续自我改进能力为代价。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RSI</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 15</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1c00a00000000004018d43?xsec_token=ABXD8AJAaU44mpXgBS2op4c9DoYZaQ3-mlCwexFPwiupM=&amp;xsec_source=pc_search" target="_blank">RoboUse-RSI 具身RSI开源框架</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  RoboUse-RSI开源具身递归自我改进框架，五类可组合模块助力RSI方法验证复用
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1c00a00000000004018d43?xsec_token=ABXD8AJAaU44mpXgBS2op4c9DoYZaQ3-mlCwexFPwiupM=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.16829v1" target="_blank">What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness</a>
+                </div>
+                <div class="card-byline">Daniel Scalena, Leon Engländer, Sarra Habchi, Patrick Lewis, Ahmet Üstün</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  系统研究RL训练编码智能体时评分细则奖励的设计
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.16829v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.16829v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究用强化学习训练编码智能体时，如何让评判模型依据评分细则评估智能体解法，从而超越单元测试的功能正确性。现有工作采用不同细则构建策略，但细则制定投入如何影响学到的行为与泛化性尚不清楚。作者系统比较多种细则构建策略，揭示细则设计对编码智能体训练效果及泛化能力的影响，为RL奖励设计提供指导。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Self-Evolving Agent</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 13</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1ba08d000000001003d201?xsec_token=ABLckIliRE3-89vKi1AF8V9ze-vHyZOJZ96alwwPSdURA=&amp;xsec_source=pc_search" target="_blank">报！范式署名论文入选 AAAI 2027！</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  AAAI论文发现自进化智能体瓶颈在验证器，提出回溯式验证器蒸馏方法RVD
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1ba08d000000001003d201?xsec_token=ABLckIliRE3-89vKi1AF8V9ze-vHyZOJZ96alwwPSdURA=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.16914v1" target="_blank">StackEvolve: Autonomous Optimization of AI Systems with Coding Agents</a>
+                </div>
+                <div class="card-byline">Haoyu Zheng, Zhengyu Chen, Huaisheng Zhu, Teng Xiao, Jingang Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  StackEvolve：编码智能体验证优先地自主优化AI系统栈
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.16914v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.16914v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>优化运行中的分布式AI系统远难于合成独立内核：基础设施漂移、单次基准噪声大、提速补丁可能悄然违反数值或服务契约。StackEvolve提出目标无关、验证优先的框架，让并行编码智能体协同自主优化完整AI系统，并以验证机制守住正确性底线。创新在于把编码智能体的自主优化能力从单内核扩展到端到端生产级系统。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Self-Evolving Agent</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 28</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1c0d5d000000001201f1a2?xsec_token=ABXD8AJAaU44mpXgBS2op4c2MF_kO-hMZ5w58qdG1Ao60=&amp;xsec_source=pc_search" target="_blank">NeurIPS 2026悉尼最帅作者</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  Armil让DeepSeek模型断网自主优化自身推理系统，11个版本循环自进化并通过验证
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1c0d5d000000001201f1a2?xsec_token=ABXD8AJAaU44mpXgBS2op4c2MF_kO-hMZ5w58qdG1Ao60=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.16984v1" target="_blank">Can Coding Agents Build Search Engines?</a>
+                </div>
+                <div class="card-byline">Jianlyu Chen, Bingyu Yan, Haoran Jin, Niklas Muennighoff, Jianjin Zhang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  首个评估编码智能体自主开发搜索引擎能力的基准
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.16984v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.16984v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文系统回答“编码智能体能否在真实场景中自主构建高效搜索引擎”这一问题，提出Search-Engine Bench——首个评估编码智能体搜索引擎开发与优化能力的基准，包含47个覆盖现代搜索技术栈（如索引构建与优化等环节）的现实任务。该工作将编码智能体评估从算法题扩展到复杂系统工程，为衡量其真实软件开发能力提供新标准。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 70</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1b70b00000000029012ca7?xsec_token=ABLckIliRE3-89vKi1AF8V93yJ0EYaxmAxpPXVXZRMBqo=&amp;xsec_source=pc_search" target="_blank">机器人Harness竟然可以预训练</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  NVIDIA Robota-RSI像训练模型一样预训练机器人Harness，跨模型迁移大幅涨分
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1b70b00000000029012ca7?xsec_token=ABLckIliRE3-89vKi1AF8V93yJ0EYaxmAxpPXVXZRMBqo=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.17171v1" target="_blank">ASSAY: Testing Harness Edits Where the Agent Fails</a>
+                </div>
+                <div class="card-byline">Yang Meng, Jiachun Li, Qizheng Zhang, Zhenya Liu, Zhuokai Zhao</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ASSAY：定位失败步骤，驱动LLM智能体外壳自动进化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.17171v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.17171v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>自动外壳进化通过在冻结模型周围编辑提示、工具、记忆与控制逻辑来改进LLM智能体，但轨迹结果既无法指出运行在哪一步出错，也无法证明某次编辑真正有效。ASSAY在智能体失败处进行针对性测试，用细粒度失败定位取代端到端结果信号，指导更有效的智能体自动进化。属于LLM智能体自我改进/自进化方向的重要方法工作。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Jev</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 21</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1a7252000000001b0292fe?xsec_token=ABeU9-xKyDgn77YPuDGJXQ-GjB-24EPHkGD-EyfdFHw8E=&amp;xsec_source=pc_search" target="_blank">别再让大模型硬扛决策了，它才是性价比之王</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  讲解Jev小模型与大模型混合架构，分类打分路由快200倍、成本省400倍
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1a7252000000001b0292fe?xsec_token=ABeU9-xKyDgn77YPuDGJXQ-GjB-24EPHkGD-EyfdFHw8E=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.15769v1" target="_blank">Portable Units of Knowledge for Framework-Free Scientific Agent Systems</a>
+                </div>
+                <div class="card-byline">Shray Mathur, Esther H. R. Tsai, Kevin G. Yager</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  用编码智能体取代手工编排的无框架科学智能体系统
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.15769v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.15769v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>构建科学多智能体系统传统上需要双重努力：开发工具与流程知识等底层能力，以及手工设计编排逻辑来协调智能体。论文主张后者已不再必要：现代编码智能体可自动承担编排，无需领域特定的手工框架。论文提出可移植知识单元，把科学知识打包成编码智能体可自由调用的模块，实现框架无关的科学智能体系统构建。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                  </div>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1c19e9000000000b03ace3?xsec_token=ABXD8AJAaU44mpXgBS2op4c99fIsVWM6pgW7tDPpBUsMw=&amp;xsec_source=pc_search" target="_blank">MiniMax Code：开源编程 Agent harness</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  MiniMax开源编程Agent harness，多入口共用本地runtime并大幅节省token
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1c19e9000000000b03ace3?xsec_token=ABXD8AJAaU44mpXgBS2op4c99fIsVWM6pgW7tDPpBUsMw=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arXiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.15895v1" target="_blank">Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation</a>
+                </div>
+                <div class="card-byline">Ankita Nayak, Burak Bartan, Taras Sereda, Natalie Serrino</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  加速比不可靠：从能力、正确性、覆盖度评估智能体内核生成
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.15895v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.15895v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>LLM智能体已能为GPU等加速器生成高性能内核并报告巨大加速比，但作者论证加速比是衡量进展的不可靠指标：基线强弱差异大，快内核可能悄悄出错或覆盖不足。论文主张从能力、正确性与覆盖度三个维度评估智能体内核生成，为编码智能体能力的可信评估建立新标准，避免夸大加速比误导领域进展判断。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Self-Evolving Agent</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 168</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1bd339000000000e0005e5?xsec_token=ABLckIliRE3-89vKi1AF8V95KaR6lIihrbkljfsNEtz9U=&amp;xsec_source=pc_search" target="_blank">小红书开源自进化推理加速系统RedRSI-Serve</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  小红书开源自进化推理加速系统RedRSI-Serve
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1bd339000000000e0005e5?xsec_token=ABLckIliRE3-89vKi1AF8V95KaR6lIihrbkljfsNEtz9U=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Coding agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.17072v1" target="_blank">From My Robot to Yours: Turning Local Experience into Transferable Robot Skills</a>
+                </div>
+                <div class="card-byline">Peiyan Li, Tianyi Xia, Yunfan Lou, Yutao Wang, Xiyu Zhu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  让编码智能体将机器人本地经验蒸馏为可迁移技能
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.17072v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.17072v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>机器人开发者在实现与调试任务时积累宝贵经验，但迁移到新本体、相机或场景通常需要新数据与重训权重。论文研究编码智能体能否把这类本地经验蒸馏成显式任务技能，使另一个智能体无需重训即可适配不同机器人。创新在于用编码智能体生成的可读、可改编技能替代基于学习的迁移，实现跨本体经验复用。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Self-Evolving Agent</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 121</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b1b9ba1000000000202d6f1?xsec_token=ABLckIliRE3-89vKi1AF8V91vUAmqxaCJyUn_nsM8EVc0=&amp;xsec_source=pc_search" target="_blank">Minimax-() 终于发布了！</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  Minimax-() 终于发布了！
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b1b9ba1000000000202d6f1?xsec_token=ABLckIliRE3-89vKi1AF8V91vUAmqxaCJyUn_nsM8EVc0=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://yzbcs.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
