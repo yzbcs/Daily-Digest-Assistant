@@ -23,6 +23,15 @@ class AnthropicResponseTests(unittest.TestCase):
             self.assertIn("stop_reason=end_turn", log.getvalue())
             self.assertNotIn("private reasoning", log.getvalue())
 
+    def test_flash_output_budget(self):
+        with patch("anthropic.Anthropic") as client:
+            create = client.return_value.messages.create
+            create.return_value = SimpleNamespace(
+                content=[], stop_reason="end_turn", usage=SimpleNamespace(output_tokens=0))
+            _call_anthropic("prompt", "dummy", None, "glm-5.3-flash")
+            self.assertEqual(client.call_args.kwargs["timeout"], 1200.0)
+            self.assertEqual(create.call_args.kwargs["max_tokens"], 32768)
+
     def test_thinking_only_truncation_is_visible_in_log(self):
         msg = SimpleNamespace(content=[SimpleNamespace(type="thinking", thinking="private reasoning")],
                               stop_reason="max_tokens", usage=SimpleNamespace(output_tokens=8192))

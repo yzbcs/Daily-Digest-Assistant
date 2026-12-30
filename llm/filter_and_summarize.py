@@ -272,6 +272,9 @@ def _call_anthropic(prompt: str, api_key: str, base_url: str | None, model: str)
     kwargs = {"api_key": api_key}
     if base_url:
         kwargs["base_url"] = base_url
+    if model == "glm-5.3-flash":
+        # 大预算非流式请求需要显式超时，避免 SDK 在发送前拒绝请求。
+        kwargs["timeout"] = 1200.0
     client = anthropic.Anthropic(**kwargs)
 
     max_retries = 5
@@ -287,8 +290,8 @@ def _call_anthropic(prompt: str, api_key: str, base_url: str | None, model: str)
         anthropic._exceptions.APITimeoutError,      # 请求超时
     )
 
-    # GLM-5.3 强制思考；线上已出现 8192 tokens 全用于 thinking、正文为空。
-    output_budget = 16384 if model == "glm-5.3" else 8192
+    # 思考和正文共用输出预算。
+    output_budget = {"glm-5.3-flash": 32768, "glm-5.3": 16384}.get(model, 8192)
 
     for attempt in range(max_retries):
         try:

@@ -68,7 +68,7 @@ custom_llm:
   my_api:
     sdk: anthropic
     base_url: "https://open.bigmodel.cn/api/anthropic"
-    model: "glm-5.3"
+    model: "glm-5.3-flash"
 
 # ── 小红书配置 ───────────────────────────────────────────────
 # 留空则复用上方 keywords；如需单独配置小红书搜索词，在此填写
