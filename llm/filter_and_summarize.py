@@ -30,6 +30,7 @@ def filter_and_summarize_papers(
     api_key: str,
     min_score: int = 6,
     custom_llm: dict | None = None,
+    llm_only: bool = False,
 ) -> list[dict]:
     """
     筛选论文并生成中文总结。
@@ -56,6 +57,11 @@ def filter_and_summarize_papers(
         return []
 
     prompt = _build_paper_prompt(papers, keywords, top_n)
+    if llm_only:
+        prompt += """
+硬性筛选：只选以大语言模型训练、数据、推理或语言智能体为研究对象的论文。
+RL 必须用于优化语言模型或语言智能体。排除具身智能、机器人、自动驾驶、物理控制、
+普通强化学习及仅把 LLM 当工具的应用，即使标题含 LLM。可少于指定篇数，无符合项返回 []。"""
     try:
         raw = _call_llm(prompt, llm_provider, api_key, custom_llm)
     except Exception as e:
@@ -84,18 +90,8 @@ def filter_and_summarize_papers(
     # 按 min_score 门槛过滤，不强制凑满 top_n
     output = [p for p in all_scored if p.get("score", 0) >= min_score][:top_n]
 
-    # 兜底：全部低于门槛时返回最高分 1 篇，避免空邮件
-    if not output and all_scored:
-        output = all_scored[:1]
-
-    # 若 LLM 解析完全失败
-    if not output:
-        fallback = papers[:top_n]
-        for p in fallback:
-            p["score"] = 0
-            p["summary_zh"] = "（LLM 解析失败，请检查 API 响应）"
-            p["detail_zh"] = ""
-        output = fallback
+    if not all_scored and raw.strip() != "[]":
+        print("      [LLM] 未匹配到论文，不推送未经筛选的候选")
 
     return output
 
@@ -152,17 +148,17 @@ def _build_paper_prompt(papers: list[dict], keywords: list[str], top_n: int) -> 
 
 筛选规则：
 1. 仅在 abstract 末尾 "future work" 中提到关键词的，score 不得超过 3
-2. 只输出评分最高的 {top_n} 篇，其余不输出
+2. 最多输出评分最高的 {top_n} 篇，其余不输出
 
 下面是从 arxiv 搜索到的 {len(papers)} 篇候选论文。
-请为每篇在心里打分，然后**只输出**评分最高的 {top_n} 篇，并生成中文总结：
+请为每篇在心里打分，然后**最多输出**评分最高的 {top_n} 篇，并生成中文总结：
 1. summary_zh：一句精炼的中文总结（20-40字），用于卡片摘要
 2. detail_zh：详细中文解读（100-150字），包含三点：
    - 论文做了什么（研究问题/方法）
    - 核心创新点
    - 主要结论或实验结果
 
-**输出格式**（严格 JSON 数组，不要有其他文字，只输出 {top_n} 篇）：
+**输出格式**（严格 JSON 数组，不要有其他文字，最多输出 {top_n} 篇）：
 [
   {{
     "id": "论文ID",

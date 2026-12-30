@@ -26,6 +26,8 @@ from datetime import datetime, date
 import pytz
 
 from fetchers.arxiv_fetcher import fetch_papers
+from fetchers.arxiv_rss import fetch_rss_papers
+from fetchers.paper_topics import matched_topics
 from fetchers.semantic_scholar_fetcher import fetch_semantic_scholar_papers
 from fetchers.arxiv_schedule import (
     ET,
@@ -127,12 +129,16 @@ def main(dry_run: bool = False, target_date: date | None = None, entropy_only: b
         print(f"      提交窗口(ET): {start_time.astimezone(ET).strftime('%m-%d %H:%M')} ~ "
               f"{end_time.astimezone(ET).strftime('%m-%d %H:%M')}")
         arxiv_failure = None
+        llm_only = cfg.get("llm_only", False)
+        use_rss = not target_date and bool(categories)
         try:
-            candidates = fetch_papers(keywords, categories, candidate_pool,
-                                      start_time=start_time, end_time=end_time)
-            print(f"      候选论文: {len(candidates)} 篇")
-            if not candidates:
-                arxiv_failure = "零候选"
+            if use_rss:
+                candidates = fetch_rss_papers(keywords, categories, candidate_pool, ann_date, llm_only)
+            else:
+                candidates = fetch_papers(keywords, categories, candidate_pool,
+                                          start_time=start_time, end_time=end_time)
+                if not candidates:
+                    arxiv_failure = "零候选"
         except Exception as e:
             print(f"      ❌ arXiv 抓取失败: {type(e).__name__}: {e}")
             arxiv_failure = f"HTTP {e.status}" if hasattr(e, "status") else type(e).__name__
@@ -149,7 +155,7 @@ def main(dry_run: bool = False, target_date: date | None = None, entropy_only: b
                 candidates = fetch_semantic_scholar_papers(
                     keywords, candidate_pool, start_date, end_date,
                 )
-                print(f"      Semantic Scholar 候选论文: {len(candidates)} 篇")
+
             except Exception as fallback_error:
                 print(f"      ❌ Semantic Scholar 抓取失败: {type(fallback_error).__name__}: {fallback_error}")
                 response = getattr(fallback_error, "response", None)
@@ -160,6 +166,12 @@ def main(dry_run: bool = False, target_date: date | None = None, entropy_only: b
                     "未能获取候选，本次未生成摘要、未发送邮件。"
                 )
                 raise RuntimeError("论文来源均不可用，停止发布以保留已有归档") from fallback_error
+        if llm_only and (not use_rss or arxiv_failure):
+            for paper in candidates:
+                paper["matched_keywords"] = matched_topics(
+                    paper["title"], paper["abstract"], keywords, llm_only)
+            candidates = [p for p in candidates if p["matched_keywords"]]
+        print(f"      {paper_source} 候选论文: {len(candidates)} 篇")
     else:
         print(f"[1/5] arXiv 今日无公告（休息日），跳过论文抓取")
 
@@ -186,7 +198,7 @@ def main(dry_run: bool = False, target_date: date | None = None, entropy_only: b
                     p["detail_zh"]  = "论文做了什么：提出了一种新的方法解决当前问题。\n核心创新点：引入了全新的模型架构。\n主要结论：在多个基准上超越了现有方法。"
                 print(f"      [DRY-RUN] 跳过 LLM，直接取前 {len(papers)} 篇")
             else:
-                papers = filter_and_summarize_papers(candidates, keywords, max_papers, llm_provider, llm_api_key, min_score=min_score, custom_llm=custom_llm)
+                papers = filter_and_summarize_papers(candidates, keywords, max_papers, llm_provider, llm_api_key, min_score=min_score, custom_llm=custom_llm, llm_only=llm_only)
                 print(f"      精选论文: {len(papers)} 篇")
     else:
         print(f"[2/5] 无候选论文，跳过筛选")

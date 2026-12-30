@@ -7,6 +7,7 @@
 # 支持多个关键词，命中任意一个即进入候选（OR 关系）
 # 代码会自动将单词两两组合成高优先级短语（如 agent+skill → "agent skill"）
 # 专有框架名打分权重最高
+llm_only: true  # 仅保留语言模型研究，排除具身、机器人和自动驾驶
 keywords:
   - Data Construction
   - Data Synthesis
@@ -21,7 +22,6 @@ categories:
   - cs.AI
   - cs.CL
   - cs.LG
-  - cs.RO
   - cs.CV
 
 # ── 推送数量与质量 ──────────────────────────────────────────
