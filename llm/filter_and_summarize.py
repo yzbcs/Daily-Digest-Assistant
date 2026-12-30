@@ -291,7 +291,7 @@ def _call_anthropic(prompt: str, api_key: str, base_url: str | None, model: str)
     )
 
     # 思考和正文共用输出预算。
-    output_budget = {"glm-5.3-flash": 32768, "glm-5.3": 16384}.get(model, 8192)
+    output_budget = {"glm-5.3-flash": 131072, "glm-5.3": 16384}.get(model, 8192)
 
     for attempt in range(max_retries):
         try:
