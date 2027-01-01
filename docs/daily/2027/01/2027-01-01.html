@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2027年01月01日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2027年01月01日 · 星期五</div>
+    <div class="pills">
+      
+      <div class="pill">📄 Semantic Scholar <b>10</b> 篇</div>
+      
+      
+      <div class="pill">📕 小红书 <b>10</b> 条</div>
+      
+      <div class="pill">关键词：Data Construction · Data Synthesis · SFT · RL · LLM Agent · LLM post-training</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">arXiv 未获取候选（ValueError），本次使用 Semantic Scholar 备用来源。按发布日期 2026-12-29 至 2026-12-30 检索（含首尾日），不等同于 arXiv 公告批次；不应用 arXiv 分类过滤，仅保留有摘要的论文。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 Semantic Scholar 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                    <span class="tag">RL</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.49359" target="_blank">When RLVR Sharpens and SFT Expands: Reliability, Coverage, and Boundaries in Small Math Models</a>
+                </div>
+                <div class="card-byline">Tusher Bhomik, S. Bhattacharjee</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  系统对比RLVR与SFT对小数学模型的影响，发现RL主要锐化已有能力，SFT扩展能力覆盖面。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.49359" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.49359" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究RL提升模型数学准确率时，是学会了新题还是只更常解对熟悉题。通过每题采样最多64个答案，区分可靠性（单次正确率）与覆盖面（至少一次正确率），系统对比RLVR与SFT训练的小模型。创新点是提出可靠性-覆盖面二维分析框架，揭示RLVR主要锐化已有能力分布而SFT扩展能力边界。结论为RL可信收益范围给出量化界定，指导两类后训练方法的搭配使用。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 817</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b373daa000000000a03e798?xsec_token=ABssaGTYuD18xViStZmpB3CrSuIfw5K6nvXCh-r5gRtfQ=&amp;xsec_source=pc_search" target="_blank">给基模洗数据，对2027的一些预判</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  基模数据清洗一线从业者的2027预判：数据主战场回归预训练，合成、代码与agent数据配比将持续上升
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b373daa000000000a03e798?xsec_token=ABssaGTYuD18xViStZmpB3CrSuIfw5K6nvXCh-r5gRtfQ=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-29</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.45716" target="_blank">Deleted Rare Successes: Importance-Ratio Masking and Knowledge Collapse in Agentic RL</a>
+                </div>
+                <div class="card-byline">Chu-Qing Gao, Liang Li, Ye-Lei Xiao, Si-Jun Liu, Can Guo</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  揭示Agentic RL中稀有成功样本被重要性比率掩码删除，导致长尾知识塌缩，并提出修复方案。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.45716" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.45716" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究Agentic RL（在搜索引擎、代码解释器等真实环境中训练模型）是否免疫知识塌缩。发现环境只打分不示范，模型低置信长尾知识主要依赖偶然命中的稀有成功rollout强化，而这些样本恰恰会被重要性比率掩码删除。创新点是识别并形式化这一失败机制，提出掩码修正方案。实验证实删除稀有成功样本会显著损害闭册长尾能力，修正后可避免知识塌缩。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 4</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b37957f000000001003f6d1?xsec_token=ABssaGTYuD18xViStZmpB3CjhIrUHJibpo0TnJMcdXN0E=&amp;xsec_source=pc_search" target="_blank">顶级模型的 SFT 数据，到底怎么造？</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  解读Frontier SFT Recipe博客，讲清顶级模型的SFT数据到底怎么造与监督微调实践要点
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b37957f000000001003f6d1?xsec_token=ABssaGTYuD18xViStZmpB3CjhIrUHJibpo0TnJMcdXN0E=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.47773" target="_blank">Enhancing Trustworthiness of Fine-Tuned LLMs via Regularized Subset Selection</a>
+                </div>
+                <div class="card-byline">Shubham Kumar, Nishant Sharma, Karn Tiwari, A. Prathosh</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出正则化子集选择方法，从SFT训练数据中筛选安全子集，无需重训即可提升模型可信度。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.47773" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.47773" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文发现SFT虽提升LLM表现，但训练数据中的特定短语和模式会引入不真实、偏见或不安全内容。为此提出基于正则化的训练数据子集选择方法，将可信性修复转化为数据选择问题求解，无需昂贵的重训练或新数据收集。创新点是把SFT数据质量问题形式化为可优化的子集选择目标。实验证明所选子集能在保持SFT性能收益的同时显著降低有害输出，提升模型可信度。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM post-training</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 1</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b370066000000000b006f2d?xsec_token=ABssaGTYuD18xViStZmpB3Cm4s22khxXwZbSClPlBnQFk=&amp;xsec_source=pc_search" target="_blank">涨1.9点，算赢了吗</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  抽样300篇RL论文：仅10.6%报告重复训练，追问RL后训练涨幅是否超过随机种子噪声
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b370066000000000b006f2d?xsec_token=ABssaGTYuD18xViStZmpB3Cm4s22khxXwZbSClPlBnQFk=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.47817" target="_blank">CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments</a>
+                </div>
+                <div class="card-byline">Kevin Phuong</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出无参考解的自进化框架CREST，用自生成、持续打分的优化环境突破自我改进中的验证瓶颈。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.47817" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.47817" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>针对递归自我改进（RSI）中模型自生成训练题需要答案钥匙才能验证、导致只能解决已会问题的困境，论文提出CREST自训练框架，构建自生成、可持续打分的优化环境，无需参考解即可提供可靠反馈信号。创新点在于参考解无关的连续评分环境设计，突破了验证-生成差距限制。实验显示CREST能持续扩展模型可解任务边界，实现有效的自我进化训练。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Data Construction</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 3</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b366967000000000202f33a?xsec_token=ABrSVnDDez5rHChvXl-bU1zE5J8SET9WlVL1V79SRl28g=&amp;xsec_source=pc_search" target="_blank">🗺️数据采集这个行业，一张图看懂产业全貌</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  一图看懂数据采集产业全貌：五种真实数据路线、行业链条与具身智能高质量数据集建设趋势
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b366967000000000202f33a?xsec_token=ABrSVnDDez5rHChvXl-bU1zE5J8SET9WlVL1V79SRl28g=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">Data Synthesis</span>
+                    
+                    <span class="tag">RL</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.47949" target="_blank">SketchFactory: A Unified Framework for Learning and Evaluating Sketch-to-Code Generation</a>
+                </div>
+                <div class="card-byline">Biao Liu, Qian-Wen Zhang, Guo-Tao Liang, Ying-Hui Li, Di Yin</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出SketchFactory统一框架，整合训练数据合成、任务评测与强化学习，用于草图转代码生成。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.47949" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.47949" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>针对草图到前端代码生成领域缺乏统一训练与评测框架的问题，论文提出SketchFactory，将训练数据合成、任务专属评测指标与强化学习算法整合于一体。创新点在于打通数据合成—评测—RL训练全流程，支持从手绘草图和文本需求生成可运行代码。实验表明该框架能系统提升生成代码的质量与可运行性，弥补了以往只有benchmark而无统一训练方案的空白。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 27</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b36ef15000000002a005c44?xsec_token=ABrSVnDDez5rHChvXl-bU1zBLYPwp0wrSLiMP0ij4eZYs=&amp;xsec_source=pc_search" target="_blank">启发式学习是个不错的专家轨迹合成器</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  提出用启发式学习在仿真中合成专家轨迹再回流SFT，解决机器人探索效率低与人工采数成本高的问题
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b36ef15000000002a005c44?xsec_token=ABrSVnDDez5rHChvXl-bU1zBLYPwp0wrSLiMP0ij4eZYs=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.48089" target="_blank">PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents</a>
+                </div>
+                <div class="card-byline">Qing-Liang Zhang, Yong-Qian Sun, Yuan-Hong Cai, Xiao-Hui Nie, Jia-Ju Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出PAGE方法，为长程GUI智能体的GRPO强化学习引入层次化进度优势信号，缓解稀疏奖励问题。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.48089" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.48089" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>针对小型VLM在长程GUI任务上与大型模型差距明显、而常用GRPO算法的二值结果奖励缺乏中间进度信号的问题，论文提出PAGE，通过层次化优势估计刻画任务进展，为RL训练提供细粒度奖励。创新点是将进度感知机制引入分组相对策略优化，改善稀疏奖励下的学习效率。实验显示PAGE显著提升小型VLM在长程GUI任务上的成功率，有效缩小与大型模型的差距。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 1</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b36848f000000002903f8b7?xsec_token=ABrSVnDDez5rHChvXl-bU1zLyCZ2FaaDTGCIyIB7EPLLE=&amp;xsec_source=pc_search" target="_blank">21美元训完Agent，值吗？</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  介绍HF训Agent免费课：基线、SFT、蒸馏、GRPO强化学习全流程，成本约21美元且强调先测基线
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b36848f000000002903f8b7?xsec_token=ABrSVnDDez5rHChvXl-bU1zLyCZ2FaaDTGCIyIB7EPLLE=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                    <span class="tag">LLM post-training</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.49345" target="_blank">Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation</a>
+                </div>
+                <div class="card-byline">Jun-Yi Qin, M. Alzantot, Zhen Lin, Chu-Cheng Lin, Yun-Ting Song</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出自批评强化学习框架，让单一模型依据评分准则自我评判输出，无需外部监督实现在线自我提升。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.49345" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.49345" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>针对LLM后训练通常依赖更强教师模型、奖励模型或验证器提供外部监督的问题，论文提出Self-Critic Reinforcement Learning在线框架，让模型依据明确定义的评分准则评判自身输出质量，并将习得的评判能力迁移到生成能力上。创新点在于以自我批评替代外部奖励信号驱动RL训练。实验表明学会批评能显著迁移提升生成质量，为无外部监督的后训练提供了新路径。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 2</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b372c30000000002a007a44?xsec_token=ABssaGTYuD18xViStZmpB3ChHpw67gf5Sx7_GsQBbxPaw=&amp;xsec_source=pc_search" target="_blank">适配层、自蒸馏与RL共存</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  总结Agentic RL三篇论文进展：harness适配层影响15-25分、自蒸馏与RL共存等要点
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b372c30000000002a007a44?xsec_token=ABssaGTYuD18xViStZmpB3ChHpw67gf5Sx7_GsQBbxPaw=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                    <span class="tag">LLM post-training</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.48324" target="_blank">Learning from Failures: Verified Edit Distillation for Diffusion Language Models</a>
+                </div>
+                <div class="card-byline">Sung-Ho Bae, Hyun-Woo Park</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出验证式编辑蒸馏方法，让扩散语言模型从自身失败输出的修正中学习，突破标准掩码SFT限制。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.48324" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.48324" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究扩散语言模型后训练中如何从对自身失败输出的修正中学习。由于修正与失败的长度不同，标准掩码SFT只能把修正当作全新响应整体监督，无法表达应保留哪些token。提出验证式编辑蒸馏，构造精确的token级编辑监督信号。创新点是将学习信号从整句重建细化为失败-修正间的编辑蒸馏。实验证明该方法在多个扩散LM后训练任务上优于标准SFT基线。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 1</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b364ac80000000013007c88?xsec_token=ABrSVnDDez5rHChvXl-bU1zGDtDRNkfTm_LZc7AQmPwno=&amp;xsec_source=pc_search" target="_blank">AI订了4次餐厅，把RL讲明白了</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  通过AI订餐厅的四条轨迹对比，通俗讲解RL训练中的奖励设计与reward hacking核心概念
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b364ac80000000013007c88?xsec_token=ABrSVnDDez5rHChvXl-bU1zGDtDRNkfTm_LZc7AQmPwno=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.48328" target="_blank">Shield-in-the-Loop Training of LLM Agents: Learning the Rules or Leaning on the Shield?</a>
+                </div>
+                <div class="card-byline">Igor Buzhinsky</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  研究GRPO训练中运行时防护盾的双刃效应，发现智能体倾向依赖盾而非内化规则，需专门训练设计。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.48328" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.48328" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文探讨用时序逻辑规则编译的运行时防护盾训练工具使用型LLM智能体时，智能体是真正学会规则还是仅依赖盾拦截违规调用。方法是在GRPO训练中引入shield-in-the-loop，移除盾后测试规则内化程度。创新点在于严格区分学习规则与依赖盾两种训练效果。实验表明仅在有盾训练下智能体倾向依赖盾而非内化规则，需特定训练策略才能形成第二层防御能力。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                  </div>
+                  
+                  <span class="card-date" style="color:#FF2442;">❤️ 5</span>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b3750d0000000000401f246?xsec_token=ABssaGTYuD18xViStZmpB3CoO1v589peD3zHAcvlJLKHc=&amp;xsec_source=pc_search" target="_blank">编程 Agent 的七大核心部件</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  逐行分析11个编程Agent源码，总结出循环、LLM层、工具、记忆等七大核心部件共性架构
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b3750d0000000000401f246?xsec_token=ABssaGTYuD18xViStZmpB3CoO1v589peD3zHAcvlJLKHc=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">RL</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://arxiv.org/abs/2612.49352" target="_blank">Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models</a>
+                </div>
+                <div class="card-byline">Tusher Bhomik, S. Bhattacharjee</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  揭示聊天模板会虚增数学模型RLVR训练的报告增益，指出评测协议缺陷并提出修复方案。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://arxiv.org/abs/2612.49352" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.49352" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文发现RLVR标准设置中，从未学过聊天的基座模型被置于聊天模板内训练并以同一模板评测，这会让RL增益被严重夸大。研究系统分析模板失配如何虚增RL报告收益，并提出修正评测协议。创新点是识别并量化模板脱轨效应这一普遍存在的评测陷阱。结论提示RLVR文献中相当一部分报告增益可能源于模板伪影，须在模板匹配条件下重新审视RL真实收益。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">SFT</span>
+                    
+                  </div>
+                  
+                </div>
+                <div class="card-title">
+                  <a href="https://www.xiaohongshu.com/explore/6b366b2b000000000401d27f?xsec_token=ABrSVnDDez5rHChvXl-bU1zNupBvBMq9EObNMESojrMWY=&amp;xsec_source=pc_search" target="_blank">从0到生产：CMU智能体11讲路线图</a>
+                </div>
+                
+                <div class="summary-xhs">
+                  <span class="label">💡 内容总结</span>
+                  把CMU智能体课程11讲浓缩成路线图，覆盖Harness、工具调用到分布式RL训练与生产落地
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-xhs" href="https://www.xiaohongshu.com/explore/6b366b2b000000000401d27f?xsec_token=ABrSVnDDez5rHChvXl-bU1zNupBvBMq9EObNMESojrMWY=&amp;xsec_source=pc_search" target="_blank">小红书</a>
+                </div>
+              </div>
+            </div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://yzbcs.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
